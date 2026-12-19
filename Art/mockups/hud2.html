@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI";color:#f4efe4;--ink:#0b0b0d;position:relative}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* inked text: an outline layer with a hard shadow, then a two-tone fill on top */
+.t{position:relative;display:inline-block;font-family:"Segoe UI Black","Segoe UI";font-weight:900;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;--o:.2em;--a:#fff;--b:#c3c8d2}
+.t::before{content:attr(d);position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:var(--o) var(--ink);text-shadow:.07em .07em 0 var(--ink)}
+.t span{position:relative;color:transparent;background:linear-gradient(176deg,var(--a) 0 57%,var(--b) 57.5%);-webkit-background-clip:text;background-clip:text}
+.s{font-family:"Segoe UI";font-weight:800;letter-spacing:0;--o:.26em}
+.gold{--a:#f6bd4b;--b:#cf8a22}.green{--a:#86e0a3;--b:#4fb374}.red{--a:#ff7b63;--b:#d9452f}
+#money{position:absolute;left:44px;top:32px}
+.row{display:flex;align-items:center;gap:16px}
+.bar{position:relative;width:250px;height:22px;background:var(--ink);transform:skewX(-9deg);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.bar i{display:block;height:100%;background:linear-gradient(176deg,var(--a) 0 57%,var(--b) 57.5%)}
+#goal{position:absolute;right:44px;top:36px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tag{font:900 19px/1 "Segoe UI Black";color:var(--ink);padding:6px 14px 8px;position:relative;isolation:isolate;text-transform:uppercase}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(104deg,#f6b53c 0 64%,#d98f20 64%);border:4px solid var(--ink);transform:skewX(-9deg);box-shadow:4px 4px 0 var(--ink)}
+#cross{position:absolute;left:957px;top:537px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink)}
+#prompt{position:absolute;left:0;right:0;top:602px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.keys{display:flex;gap:34px}.keys>div{display:flex;align-items:center;gap:14px}
+.key{min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;font:900 24px/1 "Segoe UI Black";color:var(--ink);background:linear-gradient(176deg,#fff 0 57%,#c3c8d2 57.5%);border:4px solid var(--ink);transform:skewX(-9deg);box-shadow:4px 4px 0 var(--ink)}
+#held{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center}
+
+.key.hot{background:linear-gradient(176deg,#f6b53c 0 57%,#d98f20 57.5%)}
+.abs{position:absolute}svg{position:absolute;overflow:visible}
+.slab{position:absolute;isolation:isolate}
+.slab::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#1a2133 30%,transparent 33%) 0 0/11px 11px,linear-gradient(104deg,#33405a 0 66%,#27324a 66%);border:5px solid var(--ink);clip-path:none}
+.slab::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--ink);transform:translate(9px,9px)}
+.cells{display:flex;gap:5px;transform:skewX(-12deg)}.cells i{width:21px;height:30px;border:4px solid var(--ink);background:#39435a}.cells i.on{background:linear-gradient(176deg,#86e0a3 0 57%,#4fb374 57.5%)}
+.phone{position:absolute;right:70px;bottom:-250px;width:330px;height:620px;border-radius:44px;background:#1c212c;border:7px solid var(--ink);box-shadow:9px 9px 0 var(--ink);transform:rotate(-5deg);padding:16px}
+.scr{height:100%;border-radius:28px;border:5px solid var(--ink);background:linear-gradient(160deg,#4b6ea8 0 55%,#3b5889 55%);padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{background:#f4efe4;color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:10px 14px;font-size:21px;font-weight:700;line-height:1.25}
+.msg small{display:block;font:900 15px "Segoe UI Black";color:#a56a0e}
+</style><body><script>
+const T=(s,size,c='')=>`<div class="t ${c}" d="${s}" style="font-size:${size}px"><span>${s}</span></div>`;
+const P=(x,y,h,r=0)=>`<div class=abs style="left:${x}px;top:${y}px;transform:rotate(${r}deg);transform-origin:0 0">${h}</div>`;
+const act=(a,b)=>`<div id=cross></div><div id=prompt><div class=keys><div><div class="key hot">${a}</div>${T(b,30,'s')}</div></div></div>`;
+const bolt=`<path d="M14 0 L-12 24 L2 24 L-10 50 L22 18 L7 18 Z" stroke="#0b0b0d" stroke-width="9" stroke-linejoin="round" paint-order="stroke" />`;
+// a round dial with a needle
+function dial(v){const R=92,pt=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r],A=f=>Math.PI*(.8+1.4*f);
+ const arc=(f0,f1,c)=>{const a=pt(A(f0),R-22),b=pt(A(f1),R-22);return `<path d="M${a} A${R-22} ${R-22} 0 ${f1-f0>.71?1:0} 1 ${b}" fill="none" stroke="${c}" stroke-width="19"/>`};
+ const n=pt(A(v),R-20);let t='';for(let i=0;i<=10;i++){const a=pt(A(i/10),R-13),b=pt(A(i/10),R-31);t+=`<path d="M${a} L${b}" stroke="#0b0b0d" stroke-width="4"/>`}
+ return `<circle cx=8 cy=8 r=${R+7} fill="#0b0b0d"/><circle r=${R+6} fill="#0b0b0d"/><circle r=${R} fill="#f4efe4"/><path d="M${pt(-.75,R)} A${R} ${R} 0 0 1 ${pt(2.4,R)} Z" fill="#d8cfba"/>${arc(0,.75,'#4fb374')}${arc(.75,.9,'#f6b53c')}${arc(.9,1,'#d9452f')}${t}<path d="M0 0 L${n}" stroke="#0b0b0d" stroke-width="13" stroke-linecap="round"/><path d="M0 0 L${n}" stroke="#d9452f" stroke-width="5" stroke-linecap="round"/><circle r=14 fill="#0b0b0d"/><g transform="translate(-3 32) scale(.8)" fill="#f6b53c">${bolt}</g>`}
+const V={
+gauge:()=>`<img id=bg src="../../Saved/Shots/G10_room.png"><svg style="left:150px;top:925px">${dial(.46)}</svg>
+ ${P(278,868,T('$27,914',78))}${P(282,962,T('+$412/day',32,'green'))}${P(560,846,T('+$38',40,'green'),-6)}
+ ${P(44,36,`<div class=row><div class=tag>Next</div>${T('Fill the second shelf',30,'s')}</div>`)}${act('E','Pick up cable')}`,
+comic:()=>`<img id=bg src="../../Saved/Shots/W01_rack.png"><div style="position:absolute;left:48px;top:44px;transform:rotate(-4deg);transform-origin:0 0">
+ <div class=slab style="left:-70px;top:22px;width:470px;height:92px"></div><div style="position:relative">${T('$27,914',96)}</div>
+ <div class=row style="margin:16px 0 0 8px;position:relative"><svg width=1 height=1 style="position:relative;margin:0 14px 46px 12px" fill="#f6b53c">${bolt}</svg><div class=cells>${[...Array(10)].map((_,i)=>`<i class="${i<5?'on':''}"></i>`).join('')}</div></div></div>
+ <svg style="left:530px;top:112px"><path d="M${[...Array(24)].map((_,i)=>{const a=i*Math.PI/12,r=i%2?62:88+(i%4)*7;return [Math.cos(a)*r*1.25,Math.sin(a)*r*.82]}).join('L')}Z" fill="#f4efe4" stroke="#0b0b0d" stroke-width="7" stroke-linejoin="round"/></svg>${P(474,88,T('+$38',44,'green'),-8)}
+ <div style="position:absolute;right:60px;top:52px;transform:rotate(2.5deg)"><div class=slab style="position:relative;padding:26px 34px 22px">${T('Fill the second shelf',34)}</div><div class=tag style="position:absolute;left:-18px;top:-20px;transform:rotate(-5deg)">Next</div></div>${act('E','Switch on')}`,
+phone:()=>`<img id=bg src="../../Saved/Shots/G10_room.png">${P(44,32,T('$27,914',72))}
+ <div class=phone><div class=scr><div class=msg><small>NEXT</small>Fill the second shelf</div><div class=msg><small>KEV</small>MoonRock pays best right now</div><div class=msg><small>POWER</small>1,104 of 2,400 W</div></div></div>
+ ${P(1300,1010,`<div class=row><div class=key>Tab</div>${T('Phone',24,'s')}</div>`)}${act('E','Pick up cable')}`};
+document.body.innerHTML=V[location.hash.slice(1)||'gauge']();
+</script>

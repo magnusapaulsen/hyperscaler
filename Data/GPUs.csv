@@ -1,0 +1,33 @@
+Id,Vendor,Name,Segment,Year,VRAM_GB,TDP_W,PriceUSD,ComputeScore,UnlockStage
+nv_gtx1060,NVIDIA,GeForce GTX 1060 6GB,Gaming,2016,6,120,249,4,Garage
+nv_gtx1660s,NVIDIA,GeForce GTX 1660 Super,Gaming,2019,6,125,229,6,Garage
+nv_rtx2060,NVIDIA,GeForce RTX 2060,Gaming,2019,6,160,349,9,Garage
+nv_rtx3060,NVIDIA,GeForce RTX 3060 12GB,Gaming,2021,12,170,329,14,Garage
+nv_rtx3070,NVIDIA,GeForce RTX 3070,Gaming,2020,8,220,499,20,SmallWarehouse
+nv_rtx3090,NVIDIA,GeForce RTX 3090,Gaming,2020,24,350,1499,36,SmallWarehouse
+nv_rtx4070,NVIDIA,GeForce RTX 4070,Gaming,2023,12,200,599,28,SmallWarehouse
+nv_rtx4090,NVIDIA,GeForce RTX 4090,Gaming,2022,24,450,1599,80,BigWarehouse
+nv_rtx5090,NVIDIA,GeForce RTX 5090,Gaming,2025,32,575,1999,120,BigWarehouse
+nv_a6000,NVIDIA,RTX A6000,Workstation,2020,48,300,4650,45,BigWarehouse
+nv_l40s,NVIDIA,L40S,Datacenter,2023,48,350,8000,110,Datacenter
+nv_a100,NVIDIA,A100 80GB,Datacenter,2020,80,400,15000,150,Datacenter
+nv_h100,NVIDIA,H100 SXM,Datacenter,2022,80,700,30000,400,Datacenter
+nv_h200,NVIDIA,H200,Datacenter,2024,141,700,32000,480,Gigafactory
+nv_b200,NVIDIA,B200,Datacenter,2024,192,1000,35000,900,Gigafactory
+amd_rx580,AMD,Radeon RX 580 8GB,Gaming,2017,8,185,229,4,Garage
+amd_rx5700xt,AMD,Radeon RX 5700 XT,Gaming,2019,8,225,399,11,Garage
+amd_rx6700xt,AMD,Radeon RX 6700 XT,Gaming,2021,12,230,479,17,SmallWarehouse
+amd_rx6800xt,AMD,Radeon RX 6800 XT,Gaming,2020,16,300,649,26,SmallWarehouse
+amd_rx7900xtx,AMD,Radeon RX 7900 XTX,Gaming,2022,24,355,999,50,BigWarehouse
+amd_w7900,AMD,Radeon Pro W7900,Workstation,2023,48,295,3999,52,BigWarehouse
+amd_mi250x,AMD,Instinct MI250X,Datacenter,2021,128,560,12000,190,Datacenter
+amd_mi300x,AMD,Instinct MI300X,Datacenter,2023,192,750,15000,420,Datacenter
+amd_mi325x,AMD,Instinct MI325X,Datacenter,2024,256,1000,20000,520,Gigafactory
+intel_a380,Intel,Arc A380,Gaming,2022,6,75,139,3,Garage
+intel_a750,Intel,Arc A750,Gaming,2022,8,225,289,12,Garage
+intel_a770,Intel,Arc A770 16GB,Gaming,2022,16,225,349,14,SmallWarehouse
+intel_b580,Intel,Arc B580,Gaming,2024,12,190,249,18,SmallWarehouse
+intel_a60,Intel,Arc Pro A60,Workstation,2023,12,130,300,10,SmallWarehouse
+intel_max1550,Intel,Data Center GPU Max 1550,Datacenter,2023,128,600,10000,200,Datacenter
+intel_gaudi2,Intel,Gaudi 2,Datacenter,2022,96,600,10000,170,Datacenter
+intel_gaudi3,Intel,Gaudi 3,Datacenter,2024,128,900,15000,380,Gigafactory

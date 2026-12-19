@@ -1,0 +1,25 @@
+import unreal
+mel = unreal.MaterialEditingLibrary
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+path = "/Game/Materials/M_Ghost"
+if unreal.EditorAssetLibrary.does_asset_exist(path):
+    unreal.EditorAssetLibrary.delete_asset(path)
+m = tools.create_asset("M_Ghost", "/Game/Materials", unreal.Material, unreal.MaterialFactoryNew())
+m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+col = mel.create_material_expression(m, unreal.MaterialExpressionVectorParameter, -600, 0)
+col.set_editor_property("parameter_name", "Color")
+col.set_editor_property("default_value", unreal.LinearColor(0.1, 1.0, 0.3, 1))
+mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -300, 0)
+k = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -600, 200)
+k.set_editor_property("parameter_name", "Glow"); k.set_editor_property("default_value", 6000.0)
+mel.connect_material_expressions(col, "", mul, "A")
+mel.connect_material_expressions(k, "", mul, "B")
+op = mel.create_material_expression(m, unreal.MaterialExpressionScalarParameter, -600, 340)
+op.set_editor_property("parameter_name", "Opacity"); op.set_editor_property("default_value", 0.35)
+mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+mel.connect_material_property(op, "", unreal.MaterialProperty.MP_OPACITY)
+m.set_editor_property("used_with_instanced_static_meshes", True)
+mel.recompile_material(m)
+unreal.EditorAssetLibrary.save_asset(path)
+unreal.log("GHOST_DONE")

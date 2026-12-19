@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI";color:#f4efe4;--ink:#0b0b0d;position:relative}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* inked text: an outline layer with a hard shadow, then a two-tone fill on top */
+.t{position:relative;display:inline-block;font-family:"Segoe UI Black","Segoe UI";font-weight:900;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;--o:.2em;--a:#fff;--b:#c3c8d2}
+.t::before{content:attr(d);position:absolute;left:0;top:0;color:var(--ink);-webkit-text-stroke:var(--o) var(--ink);text-shadow:.07em .07em 0 var(--ink)}
+.t span{position:relative;color:transparent;background:linear-gradient(176deg,var(--a) 0 57%,var(--b) 57.5%);-webkit-background-clip:text;background-clip:text}
+.s{font-family:"Segoe UI";font-weight:800;letter-spacing:0;--o:.26em}
+.gold{--a:#f6bd4b;--b:#cf8a22}.green{--a:#86e0a3;--b:#4fb374}.red{--a:#ff7b63;--b:#d9452f}
+#money{position:absolute;left:44px;top:32px}
+.row{display:flex;align-items:center;gap:16px}
+.bar{position:relative;width:250px;height:22px;background:var(--ink);transform:skewX(-9deg);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.bar i{display:block;height:100%;background:linear-gradient(176deg,var(--a) 0 57%,var(--b) 57.5%)}
+#goal{position:absolute;right:44px;top:36px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tag{font:900 19px/1 "Segoe UI Black";color:var(--ink);padding:6px 14px 8px;position:relative;isolation:isolate;text-transform:uppercase}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(104deg,#f6b53c 0 64%,#d98f20 64%);border:4px solid var(--ink);transform:skewX(-9deg);box-shadow:4px 4px 0 var(--ink)}
+#cross{position:absolute;left:957px;top:537px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--ink)}
+#prompt{position:absolute;left:0;right:0;top:602px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.keys{display:flex;gap:34px}.keys>div{display:flex;align-items:center;gap:14px}
+.key{min-width:44px;height:44px;padding:0 12px;display:grid;place-items:center;font:900 24px/1 "Segoe UI Black";color:var(--ink);background:linear-gradient(176deg,#fff 0 57%,#c3c8d2 57.5%);border:4px solid var(--ink);transform:skewX(-9deg);box-shadow:4px 4px 0 var(--ink)}
+#held{position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center}
+</style><body><script>
+const T=(s,size,c='')=>`<div class="t ${c}" d="${s}" style="font-size:${size}px"><span>${s}</span></div>`;
+const S={
+calm:{bg:'G10_room',cash:'$27,914',rate:'+$412/day',p:.46,w:'1,104 W',goal:'Fill the second shelf'},
+look:{bg:'T02_cable_in_hand',cash:'$27,914',rate:'+$412/day',p:.46,w:'1,104 W',goal:'Plug PC 04 into an outlet',keys:[['E','Plug in'],['G','Drop']],held:'Power cable, 3 m'},
+hot:{bg:'W01_rack',cash:'$1,206',rate:'-$38/day',rc:'red',p:.94,pc:'red',w:'2,256 / 2,400 W',goal:'Cool the garage down',temp:'38°C, earning 22% less',note:'PC 04 went offline',keys:[['E','Switch on']]}};
+const s=S[location.hash.slice(1)||'calm'];
+document.body.innerHTML=`<img id=bg src="../../Saved/Shots/${s.bg}.png"><div id=money>${T(s.cash,72)}<div style="margin:2px 0 14px">${T(s.rate,32,s.rc||'green')}</div>
+<div class="row"><div class="bar ${s.pc||'green'}"><i style="width:${s.p*100}%"></i></div>${T(s.w,24,'s '+(s.pc||''))}</div>
+${s.temp?`<div style="margin-top:12px">${T(s.temp,28,'red')}</div>`:''}</div>
+<div id=goal><div class=tag>Next</div>${T(s.goal,30,'s')}${s.note?`<div style="margin-top:18px">${T(s.note,26,'s gold')}</div>`:''}</div>
+<div id=cross></div><div id=prompt>${s.keys?`<div class=keys>${s.keys.map(k=>`<div><div class=key>${k[0]}</div>${T(k[1],30,'s')}</div>`).join('')}</div>`:''}</div>
+${s.held?`<div id=held>${T(s.held,30,'s gold')}</div>`:''}`;
+</script>
