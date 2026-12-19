@@ -12,8 +12,9 @@
 		}
 	],
 	"Plugins": [
-		{ "Name": "ModelContextProtocol", "Enabled": true },
+		{ "Name": "ModelContextProtocol", "Enabled": true, "TargetAllowList": ["Editor"] },
 		{ "Name": "EnhancedInput", "Enabled": true },
-		{ "Name": "WebBrowserWidget", "Enabled": true }
+		{ "Name": "WebBrowserWidget", "Enabled": true },
+		{ "Name": "CableComponent", "Enabled": false }
 	]
 }

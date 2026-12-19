@@ -83,7 +83,7 @@ void ATycoonGameMode::SetupHallTest(int32 Want)
 			{
 				if (It->GetWorld() != GetWorld() || !It->IsRegistered()) continue;
 				N.FindOrAdd((It->GetOwner() ? It->GetOwner()->GetClass()->GetName() : FString(TEXT("-"))) + TEXT(" ") + It->GetClass()->GetName() + (It->IsVisible() ? TEXT("") : TEXT(" hidden")))++;
-				if (const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(*It)) if (C->GetStaticMesh() && C->IsVisible()) Mesh.FindOrAdd(C->GetStaticMesh()->GetName() + FString::Printf(TEXT(" x%d slots, nanite %d"), C->GetNumMaterials(), C->GetStaticMesh()->IsNaniteEnabled() ? 1 : 0))++;
+				if (const UStaticMeshComponent* C = Cast<UStaticMeshComponent>(*It)) if (C->GetStaticMesh() && C->IsVisible()) Mesh.FindOrAdd(C->GetStaticMesh()->GetName() + FString::Printf(TEXT(" x%d slots, nanite %d"), C->GetNumMaterials(), C->GetStaticMesh()->HasValidNaniteData() ? 1 : 0))++;
 			}
 			N.ValueSort([](int32 A, int32 B) { return A > B; });
 			Mesh.ValueSort([](int32 A, int32 B) { return A > B; });

@@ -8,3 +8,7 @@ DerivedDataCache/
 .claude/settings.local.json
 __pycache__/
 *.blend1
+# packaged game: goes on GitHub Releases, not in git
+Build/WindowsShipping/
+Build/Windows/FileOpenOrder/
+Hyperscaler-Windows*.zip

@@ -1,86 +1,91 @@
 # Hyperscaler
 
-![Jensen Huang loading screen](Art/loading/jensen_loading.png)
+![Hyperscaler loading screen](Art/loading/jensen_loading.png)
 
-Hyperscaler is a single-location, first-person build-and-run tycoon prototype built in Unreal Engine 5. The core fantasy: order real-ish computer parts, assemble machines by hand, wire them up, and turn them into a money-making compute setup.
+**It starts with one PC in your mom's garage. It ends with a superintelligence, and whatever it decides to do with the rest of us.**
 
-> Status: early prototype (work in progress).
+Build your first computer by hand and put it to work. Spend what it earns on better graphics cards, until the garage is too hot to stand in. Move to a warehouse and fill it with roaring GPU rigs. Then take the keys to a spotless white datacenter, hire a crew, line up rack after rack of AI servers, and train models that get a little smarter every time.
+
+You could stop at a chatbot. You won't.
+
+## Download & Play (Windows)
+
+**[Download the latest version](https://github.com/magnusapaulsen/hyperscaler/releases/latest)**
+
+1. Download `Hyperscaler-Windows.zip`.
+2. Right-click it and choose **Extract All**.
+3. Open the `Hyperscaler` folder inside and run `DatacenterTycoon.exe`.
+
+You don't need Unreal Engine or anything else from this page. You do need 64-bit Windows and a graphics card that supports DirectX 12.
+
+Windows may warn you about an unknown publisher, because the game isn't signed. Choose **More info**, then **Run anyway**.
 
 ## Core loop
 
-1. **Order parts** on the in-world laptop (shop UI) — boxes arrive at the delivery spot.
-2. **Assemble** at the workbench by snapping parts into the right slots (CPU, RAM, GPU, PSU, risers, frame, etc.).
-3. **Place and connect** finished machines on shelves/racks, then run power and network cables.
-4. **Assign work** from the laptop (hosting, rendering, crypto, AI/inference, training) and earn cash.
-5. **Reinvest** and scale up while dealing with power, heat, space, and network limits.
+### The garage: build it yourself
+1. **Order parts** on your laptop and unpack them when they land by the door.
+2. **Build the PC** on the workbench: processor, cooler, memory, storage, graphics card, power supply.
+3. **Plug it in.** Run the power and network cables across the floor yourself.
+4. **Put it to work** hosting websites, rendering, mining crypto or running AI jobs.
+5. **Buy something faster.** Repeat until the power and the heat say stop.
 
-## Features (current / in progress)
+### The warehouse: go bigger
+6. **Build rigs** with up to eight cards each, and move up to workstation GPUs.
+7. **Fight the heat.** Hot machines slow down, so bring in industrial fans and cooling units.
+8. **Save up** for the building where it all gets serious.
 
-- First-person interaction with physical part pickup/snap building.
-- Data-driven parts and economy (`Data/` CSV/DataTable-driven content).
-- Multiple hardware tiers, from desktop PCs and GPU rigs to rackmount/datacenter gear.
-- Power, heat/cooling, bandwidth, and reliability systems.
-- Cables with physical routing/length constraints.
-- Staff (e.g. technicians) to help with build/logistics tasks.
-- Progression across locations/scale (garage → warehouse → datacenter-style play).
-- GTA-style loading screen art pipeline (`Art/loading/WORKFLOW.md`).
-- Save/load and in-game test modes driven by command-line flags.
+### The datacenter: train your own AI
+9. **Hire engineers.** They unpack, build, rack and cable everything, so you can think bigger.
+10. **Design your servers and racks** on the laptop and order them by the truckload.
+11. **Found an AI company** and open the Lab, a map of 24 models to train.
+12. **Choose your path.** Start with a small language model, then branch into images, video, audio, reasoning, code and agents. Some branches pay well and lead nowhere.
+13. **Train it.** Pick the training data and give it your servers. More machines, colder air and faster switches all finish the run sooner.
+14. **Release it.** Sell access for the most money, or give the weights away for fame and faster training on everything that follows.
+15. **Keep going:** frontier models, general intelligence and finally **superintelligence**, the last model you will ever have to train.
 
-## Tech
+## Features
 
-- **Engine:** Unreal Engine 5.9
-- **Project type:** C++ gameplay with UE modules/plugins (Enhanced Input, WebBrowserWidget, MCP plugin enabled)
-- **Primary module:** `Source/DatacenterTycoon`
+- Build PCs, GPU rigs and servers out of parts that have to fit together.
+- Run real cables with real lengths, from the machine to the wall.
+- Balance power, heat and bandwidth as every building fills up.
+- Pick the right hardware for the job: a great mining card isn't always a great AI card.
+- Trade crypto on the side while your machines work.
+- Watch your engineers turn a truck full of boxes into a humming server hall.
+- Go from a warm, cluttered garage to a cold white hall with no windows.
 
-## Requirements
+## Run from source (UE 5.9)
 
-- Unreal Engine 5.9 installed (project currently associated with UE 5.9).
-- Windows (the included launcher script is a Windows `.bat`).
+You need Windows and Unreal Engine 5.9. The repo uses Git LFS, so run `git lfs install` before you clone it.
 
-## Running
+- **In the editor:** open `DatacenterTycoon.uproject` and press Play.
+- **With the launcher:** run `Play.bat`. Change the `UE` path inside it if your engine is installed somewhere else.
 
-### From Unreal Editor
-
-Open `DatacenterTycoon.uproject` in UE 5.9 and play in-editor.
-
-### Playtest launcher (Windows)
-
-`Play.bat` launches the game directly with the local UE 5.9 editor build:
+### Package a Windows build
 
 ```bat
-Play.bat
+"<UE path>\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="<repo path>\DatacenterTycoon.uproject" -noP4 -platform=Win64 -clientconfig=Shipping -build -cook -stage -pak -iostore -compressed -prereqs -nodebuginfo -package -archive -archivedirectory="<repo path>\Build\WindowsShipping"
 ```
 
-You may need to adjust the `UE` path inside `Play.bat` to match your local Unreal Engine install.
+The build ends up in `Build/WindowsShipping`, which Git ignores.
 
-## Project structure
+### Project structure
 
 ```text
-Art/                 Art source assets (including loading-screen workflow/raw art)
-Config/              Unreal project config
-Content/             Unreal content assets
-Data/                Game data (parts/catalog/economy CSVs, UI/loading assets)
-Source/DatacenterTycoon/  C++ gameplay code
-Tools/               Utility scripts
-DESIGN.md            Design notes and roadmap
+Art/                      Source art, including the loading screen pictures
+Config/                   Unreal project settings
+Content/                  Unreal assets
+Data/                     Parts list, prices and the in-game interface
+Source/DatacenterTycoon/  C++ game code
+Tools/                    Import and asset scripts
+DESIGN.md                 Design notes
 ```
 
-## Data & balancing
+Parts, prices and scores are in `Data/Parts.csv`, so you can change the balance without touching the code.
 
-Parts and gameplay values are intended to be data-driven (editable without code changes), primarily via files under `Data/` (for example GPU/part catalogs).
+### Test flags
 
-## Test / debug flags
+Add these when starting the game from source. Runs with a `-Dt` flag don't save unless you also pass `-DtSave=<file>`.
 
-The project includes command-line test modes (examples from development notes):
-
-- `-DtRulesTest` — checks GPU boot/location rules, cable reach, and cart-to-bin flow.
-- `-DtEcoTest` — economy sanity checks across income paths/locations.
-- `-DtLateTest=1 -DtSave=<file>` (then `=2`) — covers late-game systems/menus.
-- Runs with a `-Dt*` flag and no `-DtSave=` disable saving.
-
-(See `DESIGN.md` and the `Tycoon*Test.cpp` files for details.)
-
-## Notes
-
-- Real-world brand names may appear during prototyping; a commercial release would require licensing or fictional naming.
-- `Saved/`, `Intermediate/`, `DerivedDataCache/`, and `Binaries/` are generated/local folders and are ignored by git.
+- `-DtRulesTest` checks that every graphics card boots where it's sold, cable reach, and the recycling loop.
+- `-DtEcoTest` checks that every way of earning money pays for itself at each location.
+- `-DtLateTest=1 -DtSave=<file>`, then `=2`, checks the late game and the menus.
