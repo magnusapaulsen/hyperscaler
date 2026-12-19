@@ -1,5 +1,7 @@
 # Hyperscaler
 
+![Jensen Huang loading screen](Art/loading/jensen_loading.png)
+
 Hyperscaler is a single-location, first-person build-and-run tycoon prototype built in Unreal Engine 5. The core fantasy: order real-ish computer parts, assemble machines by hand, wire them up, and turn them into a money-making compute setup.
 
 > Status: early prototype (work in progress).
